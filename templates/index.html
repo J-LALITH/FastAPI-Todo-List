@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DailyList | My Tasks</title>
+    <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
+</head>
+<body>
+<main class="page">
+    <header class="topbar">
+        <a class="brand" href="/">✓ <span>daily<span class="brand-accent">list</span></span></a>
+        <span class="top-note">A little progress every day.</span>
+    </header>
+
+    <section class="intro">
+        <p class="eyebrow">YOUR PERSONAL SPACE</p>
+        <h1>Make today <span>count.</span></h1>
+        <p class="subtitle">Write it down. Get it done. Keep moving.</p>
+    </section>
+
+    <section class="panel">
+        <form class="add-form" action="/todos" method="post">
+            <input type="text" name="title" maxlength="200"
+                   placeholder="What needs to get done?" aria-label="New task"
+                   required autofocus>
+            <button type="submit">Add task <span>＋</span></button>
+        </form>
+
+        <div class="summary">
+            <div><strong>{{ total }}</strong><span>total tasks</span></div>
+            <div><strong>{{ completed }}</strong><span>completed</span></div>
+            <div><strong>{{ total - completed }}</strong><span>remaining</span></div>
+        </div>
+
+        <nav class="filters" aria-label="Filter tasks">
+            <a class="{{ 'selected' if filter_by == 'all' else '' }}" href="/?filter_by=all">All</a>
+            <a class="{{ 'selected' if filter_by == 'active' else '' }}" href="/?filter_by=active">Active</a>
+            <a class="{{ 'selected' if filter_by == 'completed' else '' }}" href="/?filter_by=completed">Completed</a>
+        </nav>
+
+        <div class="task-list">
+        {% for todo in todos %}
+            <article class="task {{ 'is-complete' if todo.completed else '' }}">
+                <form action="/todos/{{ todo.id }}/toggle" method="post">
+                    <button class="check-button" type="submit"
+                            aria-label="{{ 'Mark active' if todo.completed else 'Mark complete' }}">
+                        {% if todo.completed %}✓{% endif %}
+                    </button>
+                </form>
+                <div class="task-content">
+                    <p>{{ todo.title }}</p>
+                    <small>{{ todo.created_at.strftime('%d %b %Y · %I:%M %p') }}</small>
+                </div>
+                <form action="/todos/{{ todo.id }}/delete" method="post">
+                    <button class="delete-button" type="submit" aria-label="Delete task">×</button>
+                </form>
+            </article>
+        {% else %}
+            <div class="empty-state">
+                <div class="empty-icon">✦</div>
+                <h2>Nothing here yet</h2>
+                <p>{% if filter_by == 'completed' %}Completed tasks will appear here.
+                   {% elif filter_by == 'active' %}You're all caught up!
+                   {% else %}Add your first task above and make a start.{% endif %}</p>
+            </div>
+        {% endfor %}
+        </div>
+        <footer class="panel-footer">Keep it simple. One task at a time.</footer>
+    </section>
+    <p class="page-footer">BUILT TO HELP YOU FOCUS</p>
+</main>
+</body>
+</html>
