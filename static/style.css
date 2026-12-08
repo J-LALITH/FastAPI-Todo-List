@@ -65,3 +65,59 @@ h1 span { color: var(--purple); }
     .add-form button { min-height: 44px; }
     .summary { justify-content: space-between; gap: 10px; }
 }
+
+
+/* Priority dropdown */
+.add-form select {
+    padding: 0 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: white;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    outline: none;
+}
+
+.add-form select:focus {
+    border-color: #aaa1f0;
+    box-shadow: 0 0 0 3px rgba(102,88,211,.10);
+}
+
+/* Priority badges */
+.priority-badge {
+    display: inline-block;
+    margin: 4px 0;
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: 0.5px;
+}
+
+/* High priority */
+.priority-high {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Medium priority */
+.priority-medium {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* Low priority */
+.priority-low {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Keep dropdown usable on mobile */
+@media (max-width: 520px) {
+    .add-form select {
+        min-height: 44px;
+    }
+}
+

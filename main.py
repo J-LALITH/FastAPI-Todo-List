@@ -6,7 +6,7 @@ from fastapi.templating import Jinja2Templates
 from crud import create_todo, delete_todo, get_todos, toggle_todo
 from database import Base, engine
 
-Base.metadata.create_all(bind=engine)
+Base.metadata.create_all(bind=engine)# Developed by developer1 
 
 app = FastAPI(title="DailyList - Todo App", version="1.0.0")
 app.mount("/static", StaticFiles(directory="static"), name="static")
@@ -34,13 +34,25 @@ def home(request: Request, filter_by: str = "all"):
     )
 
 
-@app.post("/todos")
-def add_todo(title: str = Form(...)):
-    title = title.strip()
-    if title:
-        create_todo(title)
-    return RedirectResponse("/", status_code=status.HTTP_303_SEE_OTHER)
 
+@app.post("/todos")
+def add_todo(
+    title: str = Form(...),
+    priority: str = Form("medium")
+):
+    title = title.strip()
+
+    # Validate priority
+    allowed_priorities = {"high", "medium", "low"}
+
+    if priority not in allowed_priorities:
+        priority = "medium"
+    if title:
+        create_todo(title, priority)
+    return RedirectResponse(
+        "/",
+        status_code=status.HTTP_303_SEE_OTHER
+    )
 
 @app.post("/todos/{todo_id}/toggle")
 def change_todo_status(todo_id: int):

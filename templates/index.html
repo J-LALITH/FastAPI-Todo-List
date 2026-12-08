@@ -20,12 +20,29 @@
     </section>
 
     <section class="panel">
-        <form class="add-form" action="/todos" method="post">
-            <input type="text" name="title" maxlength="200"
-                   placeholder="What needs to get done?" aria-label="New task"
-                   required autofocus>
-            <button type="submit">Add task <span>＋</span></button>
-        </form>
+
+        
+<form class="add-form" action="/todos" method="post">
+
+    <input type="text" name="title" maxlength="200"
+           placeholder="What needs to get done?"
+           aria-label="New task"
+           required autofocus>
+
+    <!-- NEW: Priority selection -->
+    <select name="priority" aria-label="Task priority">
+        <option value="high">High Priority</option>
+        <option value="medium" selected>Medium Priority</option>
+        <option value="low">Low Priority</option>
+    </select>
+
+    <button type="submit">
+        Add task <span>＋</span>
+    </button>
+
+</form>
+
+
 
         <div class="summary">
             <div><strong>{{ total }}</strong><span>total tasks</span></div>
@@ -48,10 +65,22 @@
                         {% if todo.completed %}✓{% endif %}
                     </button>
                 </form>
-                <div class="task-content">
-                    <p>{{ todo.title }}</p>
-                    <small>{{ todo.created_at.strftime('%d %b %Y · %I:%M %p') }}</small>
-                </div>
+
+                
+<div class="task-content">
+    <p>{{ todo.title }}</p>
+
+    <!-- NEW: Display priority -->
+    <span class="priority-badge priority-{{ todo.priority }}">
+        {{ todo.priority | upper }}
+    </span>
+
+    <small>
+        {{ todo.created_at.strftime('%d %b %Y · %I:%M %p') }}
+    </small>
+</div>
+
+
                 <form action="/todos/{{ todo.id }}/delete" method="post">
                     <button class="delete-button" type="submit" aria-label="Delete task">×</button>
                 </form>
