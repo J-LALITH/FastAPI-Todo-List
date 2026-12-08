@@ -6,7 +6,7 @@ from fastapi.templating import Jinja2Templates
 from crud import create_todo, delete_todo, get_todos, toggle_todo
 from database import Base, engine
 
-Base.metadata.create_all(bind=engine)
+Base.metadata.create_all(bind=engine)# Developed by developer1 
 
 app = FastAPI(title="DailyList - Todo App", version="1.0.0")
 app.mount("/static", StaticFiles(directory="static"), name="static")
