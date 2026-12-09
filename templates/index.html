@@ -6,8 +6,10 @@
     <title>DailyList | My Tasks</title>
     <link rel="stylesheet" href="{{ url_for('static', path='/style.css') }}">
 </head>
+
 <body>
 <main class="page">
+
     <header class="topbar">
         <a class="brand" href="/">✓ <span>daily<span class="brand-accent">list</span></span></a>
         <span class="top-note">A little progress every day.</span>
@@ -20,17 +22,45 @@
     </section>
 
     <section class="panel">
+
+        <!-- Add task with due date -->
         <form class="add-form" action="/todos" method="post">
-            <input type="text" name="title" maxlength="200"
-                   placeholder="What needs to get done?" aria-label="New task"
-                   required autofocus>
-            <button type="submit">Add task <span>＋</span></button>
+
+            <input
+                type="text"
+                name="title"
+                maxlength="200"
+                placeholder="What needs to get done?"
+                required
+            >
+
+            <input
+                type="date"
+                name="due_date"
+                aria-label="Task due date"
+            >
+
+            <button type="submit">
+                Add task <span>＋</span>
+            </button>
+
         </form>
 
         <div class="summary">
-            <div><strong>{{ total }}</strong><span>total tasks</span></div>
-            <div><strong>{{ completed }}</strong><span>completed</span></div>
-            <div><strong>{{ total - completed }}</strong><span>remaining</span></div>
+            <div>
+                <strong>{{ total }}</strong>
+                <span>total tasks</span>
+            </div>
+
+            <div>
+                <strong>{{ completed }}</strong>
+                <span>completed</span>
+            </div>
+
+            <div>
+                <strong>{{ total - completed }}</strong>
+                <span>remaining</span>
+            </div>
         </div>
 
         <nav class="filters" aria-label="Filter tasks">
@@ -40,35 +70,133 @@
         </nav>
 
         <div class="task-list">
+
         {% for todo in todos %}
+
             <article class="task {{ 'is-complete' if todo.completed else '' }}">
+
                 <form action="/todos/{{ todo.id }}/toggle" method="post">
-                    <button class="check-button" type="submit"
-                            aria-label="{{ 'Mark active' if todo.completed else 'Mark complete' }}">
+                    <button
+                        class="check-button"
+                        type="submit"
+                        aria-label="Toggle task status"
+                    >
                         {% if todo.completed %}✓{% endif %}
                     </button>
                 </form>
+
                 <div class="task-content">
+
                     <p>{{ todo.title }}</p>
-                    <small>{{ todo.created_at.strftime('%d %b %Y · %I:%M %p') }}</small>
+
+                    <small>
+                        Created:
+                        {{ todo.created_at.strftime('%d %b %Y') }}
+                    </small>
+
+                    {% if todo.due_date %}
+
+                        <div class="deadline-info">
+
+                            <span>
+                                Due: {{ todo.due_date.strftime('%d %b %Y') }}
+                            </span>
+
+                            {% if todo.completed %}
+
+                                <span class="deadline-badge completed-badge">
+                                    COMPLETED
+                                </span>
+
+                            {% elif todo.due_date < today %}
+
+                                <span class="deadline-badge overdue-badge">
+                                    OVERDUE
+                                </span>
+
+                            {% elif todo.due_date <= upcoming_end %}
+
+                                <span class="deadline-badge upcoming-badge">
+                                    DUE SOON
+                                </span>
+
+                            {% else %}
+
+                                <span class="deadline-badge normal-badge">
+                                    UPCOMING
+                                </span>
+
+                            {% endif %}
+
+                        </div>
+
+                    {% else %}
+
+                        <small>No deadline assigned</small>
+
+                    {% endif %}
+
+                    <!-- Update or remove due date -->
+                    <form
+                        class="update-date-form"
+                        action="/todos/{{ todo.id }}/due-date"
+                        method="post"
+                    >
+
+                        <input
+                            type="date"
+                            name="due_date"
+                            value="{{ todo.due_date.isoformat() if todo.due_date else '' }}"
+                        >
+
+                        <button type="submit">
+                            Update date
+                        </button>
+
+                    </form>
+
                 </div>
+
                 <form action="/todos/{{ todo.id }}/delete" method="post">
-                    <button class="delete-button" type="submit" aria-label="Delete task">×</button>
+                    <button
+                        class="delete-button"
+                        type="submit"
+                        aria-label="Delete task"
+                    >
+                        ×
+                    </button>
                 </form>
+
             </article>
+
         {% else %}
+
             <div class="empty-state">
                 <div class="empty-icon">✦</div>
                 <h2>Nothing here yet</h2>
-                <p>{% if filter_by == 'completed' %}Completed tasks will appear here.
-                   {% elif filter_by == 'active' %}You're all caught up!
-                   {% else %}Add your first task above and make a start.{% endif %}</p>
+                <p>
+                    {% if filter_by == 'completed' %}
+                        Completed tasks will appear here.
+                    {% elif filter_by == 'active' %}
+                        You're all caught up!
+                    {% else %}
+                        Add your first task above and make a start.
+                    {% endif %}
+                </p>
             </div>
+
         {% endfor %}
+
         </div>
-        <footer class="panel-footer">Keep it simple. One task at a time.</footer>
+
+        <footer class="panel-footer">
+            Keep it simple. One task at a time.
+        </footer>
+
     </section>
+
     <p class="page-footer">BUILT TO HELP YOU FOCUS</p>
+
 </main>
 </body>
 </html>
