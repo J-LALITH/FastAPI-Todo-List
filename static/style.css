@@ -65,3 +65,99 @@ h1 span { color: var(--purple); }
     .add-form button { min-height: 44px; }
     .summary { justify-content: space-between; gap: 10px; }
 }
+/* Due date input */
+.add-form input[type="date"] {
+    min-width: 130px;
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    color: var(--ink);
+    font-family: 'DM Sans', sans-serif;
+    font-size: 12px;
+}
+
+/* Deadline information */
+.deadline-info {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+    margin-top: 8px;
+    font-size: 11px;
+    color: var(--muted);
+}
+
+/* Common badge */
+.deadline-badge {
+    padding: 4px 8px;
+    border-radius: 5px;
+    font-size: 9px;
+    font-weight: 700;
+    letter-spacing: .4px;
+}
+
+/* Overdue */
+.overdue-badge {
+    background: #fee2e2;
+    color: #dc2626;
+}
+
+/* Due soon */
+.upcoming-badge {
+    background: #fef3c7;
+    color: #b45309;
+}
+
+/* Future deadline */
+.normal-badge {
+    background: #dbeafe;
+    color: #1d4ed8;
+}
+
+/* Completed */
+.completed-badge {
+    background: #dcfce7;
+    color: #15803d;
+}
+
+/* Update due date form */
+.update-date-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    margin-top: 9px;
+}
+
+.update-date-form input {
+    width: 135px;
+    padding: 6px;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    font-size: 10px;
+}
+
+.update-date-form button {
+    padding: 6px 9px;
+    border: 0;
+    border-radius: 6px;
+    background: #efedff;
+    color: var(--purple);
+    cursor: pointer;
+    font-size: 10px;
+    font-weight: 600;
+}
+
+.update-date-form button:hover {
+    background: #e1ddff;
+}
+
+/* Mobile adjustments */
+@media (max-width: 520px) {
+    .add-form input[type="date"] {
+        min-height: 44px;
+    }
+
+    .task {
+        align-items: flex-start;
+    }
+}
